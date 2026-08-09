@@ -1,0 +1,33 @@
+# Build
+build/
+dist/
+*.spec.bak
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+
+# User data
+settings.json
+*.log
+games/*
+!games/README.txt
+photos/*
+!photos/README.txt
+videos/*
+!videos/README.txt
+music/*
+!music/README.txt
+backups/*
+!backups/README.txt
+assets/achievement_cache/*
+!assets/achievement_cache/README.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
