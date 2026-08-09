@@ -1,0 +1,84 @@
+================================================================================
+  PCS3 / Game Hub XMB — Como compilar o .exe (Windows)
+================================================================================
+
+REQUISITOS
+  - Windows 10/11
+  - Python 3.10, 3.11 ou 3.12 (64-bit) instalado
+    https://www.python.org/downloads/
+    (marque "Add Python to PATH" na instalação)
+
+--------------------------------------------------------------------------------
+PASSO 1 — Abrir o terminal na pasta do projeto
+--------------------------------------------------------------------------------
+  1. Extraia este ZIP para uma pasta (ex.: C:\PCS3\game_hub_xmb)
+  2. Clique com o botão direito na pasta game_hub_xmb
+  3. Escolha "Abrir no Terminal" / "Open in Terminal"
+     OU abra o cmd e digite:
+        cd C:\PCS3\game_hub_xmb
+
+--------------------------------------------------------------------------------
+PASSO 2 — Instalar dependências
+--------------------------------------------------------------------------------
+  Execute (uma linha de cada vez):
+
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+    python -m pip install pyinstaller flet-desktop
+
+--------------------------------------------------------------------------------
+PASSO 3 — Compilar (método fácil)
+--------------------------------------------------------------------------------
+  Duplo-clique em:
+
+    pack_pyinstaller.bat
+
+  OU no terminal:
+
+    pack_pyinstaller.bat
+
+  No fim, o executável fica em:
+
+    dist\PCS3\PCS3.exe
+
+--------------------------------------------------------------------------------
+PASSO 3 (alternativa) — build_exe.bat
+--------------------------------------------------------------------------------
+  Se preferir o outro script:
+
+    build_exe.bat
+
+  Siga as mensagens no ecrã.
+
+--------------------------------------------------------------------------------
+PASSO 4 — Testar
+--------------------------------------------------------------------------------
+  1. Abra a pasta dist\PCS3\
+  2. Execute PCS3.exe
+  3. Na primeira execução será criado settings.json (local, neste PC)
+  4. Importe jogos em: Jogos → Importar Steam / Epic
+
+--------------------------------------------------------------------------------
+NOTAS IMPORTANTES
+--------------------------------------------------------------------------------
+  - NÃO apague a pasta dist\PCS3\assets — o exe precisa dela.
+  - Para distribuir a amigos, compacte a pasta INTEIRA dist\PCS3\
+    (não só o .exe).
+  - Esta build limpa NÃO inclui biblioteca de jogos, cache de
+    conquistas, settings.json nem logs do utilizador.
+  - O nome de utilizador por omissão é "Player 1" (editável no hub).
+  - Chave SteamGridDB (capas): pode configurar nas definições se tiver.
+
+--------------------------------------------------------------------------------
+ERROS COMUNS
+--------------------------------------------------------------------------------
+  "python não é reconhecido"
+    → Reinstale o Python com "Add to PATH" ou use o caminho completo.
+
+  Falha no PyInstaller / flet
+    → python -m pip install --upgrade flet flet-desktop pyinstaller
+
+  Exe abre e fecha
+    → Use build_exe_debug.bat (versão com consola) para ver o erro.
+
+================================================================================
